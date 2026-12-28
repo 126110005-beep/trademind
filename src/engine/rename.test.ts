@@ -3,8 +3,8 @@ import { generateBars, SYMBOLS } from './data';
 import { renameOldSymbols } from './rename';
 
 describe('sample symbols', () => {
-  test('none of them is a real company or coin name', () => {
-    const shown = Object.entries(SYMBOLS).map(([k, v]) => `${k} ${v.name}`).join(' ');
+  test('no invented one is a real company or coin name', () => {
+    const shown = Object.entries(SYMBOLS).filter(([, v]) => !v.live).map(([k, v]) => `${k} ${v.name}`).join(' ');
     expect(shown).not.toMatch(/nifty|reliance|tata|tcs|infy|infosys|hdfc|bitcoin|btc|ether|\beth\b/i);
   });
   test('prices are unchanged, so existing paper accounts still add up', () => {

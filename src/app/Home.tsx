@@ -1,4 +1,5 @@
 import { advanceDays, calendar, equityOf, useStore } from '../store';
+import { useFeed } from '../live/feed';
 import { Figure, pct, rupees } from './ui';
 
 export function Clock() {
@@ -17,6 +18,7 @@ export function Clock() {
 
 export function Home() {
   const s = useStore();
+  useFeed();
   const start = s.deployments.reduce((a, d) => a + d.account.startCash, 0);
   const now = s.deployments.reduce((a, d) => a + equityOf(d), 0);
   const fired = s.alerts.filter(a => a.firedOn);

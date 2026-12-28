@@ -13,7 +13,7 @@ export interface Strategy {
 }
 export interface Costs { brokeragePct: number; taxPct: number; slippagePct: number }
 export interface Limits { maxPositionPct: number; dailyLossPct: number; maxDrawdownPct: number }
-export interface Order { side: 'buy' | 'sell'; reason: string; detail: string; amount?: number; qty?: number; lots?: number }
+export interface Order { side: 'buy' | 'sell'; reason: string; detail: string; amount?: number; qty?: number; lots?: number; notBefore?: string }
 export interface LogEvent { date: string; kind: 'buy' | 'sell' | 'pause' | 'skip'; price: number; qty: number; reason: string; detail: string; version: number }
 export interface Trade { entryDate: string; exitDate: string; entryPrice: number; exitPrice: number; qty: number; pnl: number; reason: string }
 export interface Account {

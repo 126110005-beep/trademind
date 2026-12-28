@@ -167,3 +167,4 @@ button:not(:disabled):active, .button:active { transform: scale(.96); }
 .wide .track { padding-inline: var(--gutter); transform: translateX(calc((100vw - 100%) * var(--p, 0))); }
 figure.demo { background: rgba(16,26,74,.9); border-radius: 16px; padding: 1.1rem 1.2rem; }
 @media (prefers-reduced-motion: reduce) { .wide .track { transform: none; } }
+.credit { max-width: none; text-align: center; font-size: .85rem; color: var(--muted); }

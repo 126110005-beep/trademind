@@ -1,16 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { backtest } from '../engine/backtest';
-import { barsFor, deploy, getState, set, useStore } from '../store';
+import { barsFor, deploy, getState, isLive, set, useStore } from '../store';
+import { useFeed } from '../live/feed';
 import { getDraft, problems } from './Build';
 import { Chart } from './Chart';
 import { Figure, pct, rupees, RuleSummary } from './ui';
 
 export function Backtest() {
   const store = useStore();
+  useFeed();
   const [id, setId] = useState('');
   const s = store.saved.find(x => x.id === id) ?? getDraft() ?? store.saved[0];
-  const ready = !!s && problems(s).length === 0;
-  const bars = ready ? barsFor(s.symbol) : [];
+  const complete = !!s && problems(s).length === 0;
+  const bars = complete ? barsFor(s.symbol) : [];
+  const ready = complete && bars.length > 1;
   const key = ready ? JSON.stringify({ ...s, name: '', version: 0 }) : '';
   const result = useMemo(() => ready ? backtest(s, bars, store.costs, store.limits, store.cash) : null, [key, store.costs, store.limits, store.cash, bars]);
   // Count distinct rule sets tried on this symbol, to flag over-tuning.
@@ -23,6 +26,7 @@ export function Backtest() {
   const sweep = useMemo(() => ready && s.kind === 'rules' ? [3, 5, 8, 12].map(stopPct => ({ stopPct, ...backtest({ ...s, stopPct }, bars, store.costs, store.limits, store.cash).metrics })) : [], [key, store.costs, store.limits, store.cash, bars]);
 
   const picker = store.saved.length > 0 && <label>Strategy<select value={s?.id ?? ''} onChange={e => setId(e.target.value)}>{getDraft() && !store.saved.some(x => x.id === getDraft()!.id) && <option value={getDraft()!.id}>Unsaved draft</option>}{store.saved.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>;
+  if (complete && !ready) return <><h1>Backtest</h1>{picker}<section className="panel"><p>Loading real prices for {s.symbol}. If this does not finish, check the message at the bottom of the page.</p></section></>;
   if (!result) return <><h1>Backtest</h1>{picker}<section className="panel"><p>Build or open a complete strategy first.</p><a className="button primary" href="#/app/build">Build a strategy</a></section></>;
 
   const m = result.metrics, dates = bars.map(b => b.date);
@@ -41,7 +45,7 @@ export function Backtest() {
         <Figure label="Winning trades" value={`${m.winRatePct.toFixed(0)}%`} />
         <Figure label="Longest losing run" value={m.losingStreak} />
       </dl>
-      {[...result.warnings, ...(tried > 5 ? [`You have tried ${tried} rule sets on ${s.symbol}. The best one may only fit this past data.`] : [])].map(w => <p className="notice" key={w}>{w}</p>)}
+      {[...result.warnings, ...(isLive(s.symbol) ? ['Real prices, about one year of history. Highs and lows older than 90 days are estimated, so stops may look better than they were. Indian tax on crypto is not included.'] : []), ...(tried > 5 ? [`You have tried ${tried} rule sets on ${s.symbol}. The best one may only fit this past data.`] : [])].map(w => <p className="notice" key={w}>{w}</p>)}
       <section className="panel">
         <h2>Value of {rupees(store.cash)} over time</h2>
         <Chart dates={dates} split={Math.floor(bars.length * 0.7)} marks={marks} lines={[{ name: 'Strategy', values: result.account.equity.map(e => e.value), color: '#3B4FD0' }, { name: 'Buy and hold', values: holdLine, color: '#C26A00' }]} />

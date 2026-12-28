@@ -96,7 +96,7 @@ export default function Landing() {
         <section className="closing" data-pin>
           <div className="pin">
             <h2>What it will not do</h2>
-            <p>It does not place real orders, pick stocks for you or promise returns. Built-in companies and prices are invented.</p>
+            <p>It does not place real orders, pick stocks for you or promise returns. Bitcoin and Ether use real prices from CoinGecko; the sample companies are invented.</p>
             <a className="button primary" href="#/app/home">Open the practice desk</a>
           </div>
         </section>

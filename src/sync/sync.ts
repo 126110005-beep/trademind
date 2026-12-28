@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import * as store from '../store';
 import { getState, resetAll, restore, subscribe } from '../store';
 import { supabase } from '../supabase';
 import { decide } from './decide';
@@ -123,7 +124,7 @@ export async function deleteAccount(): Promise<boolean> {
 
 export function startSync() {
   subscribe(() => {
-    if (applying) return;
+    if (applying || store.deriving) return;
     saveMeta({ dirty: true });
     if (!userId || status.phase === 'conflict') return;
     clearTimeout(timer);

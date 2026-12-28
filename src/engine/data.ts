@@ -1,7 +1,7 @@
 import type { Bar } from './types';
 
 // Invented names for generated prices. `seed` fixes each price series, so renaming never changes saved results.
-export const SYMBOLS: Record<string, { name: string; start: number; vol: number; seed: string; coin?: boolean }> = {
+export const SYMBOLS: Record<string, { name: string; start: number; vol: number; seed: string; coin?: boolean; live?: string }> = {
   ORBIX: { name: 'Orbix index fund (invented)', start: 220, vol: 0.009, seed: 'NIFTYBEES' },
   VELTARA: { name: 'Veltara Energy (invented)', start: 1300, vol: 0.015, seed: 'RELIANCE' },
   KOVIQ: { name: 'Koviq Systems (invented)', start: 3400, vol: 0.014, seed: 'TCS' },
@@ -9,6 +9,9 @@ export const SYMBOLS: Record<string, { name: string; start: number; vol: number;
   PLIVEX: { name: 'Plivex Bank (invented)', start: 820, vol: 0.013, seed: 'HDFCBANK' },
   BYTRA: { name: 'Bytra coin (invented)', start: 4200000, vol: 0.032, seed: 'BTC', coin: true },
   ZEPHI: { name: 'Zephi coin (invented)', start: 210000, vol: 0.04, seed: 'ETH', coin: true },
+  // Real prices, fetched from CoinGecko. `live` is its id for the coin.
+  BTCINR: { name: 'Bitcoin (real price)', start: 0, vol: 0, seed: 'BTCINR', coin: true, live: 'bitcoin' },
+  ETHINR: { name: 'Ether (real price)', start: 0, vol: 0, seed: 'ETHINR', coin: true, live: 'ethereum' },
 };
 
 function random(seed: string) {

@@ -82,7 +82,7 @@ function fill(a: Account, s: Strategy, bar: Bar, i: number, o: Order, costs: Cos
 /** Mutates the account by processing one day. */
 function advance(a: Account, s: Strategy, bars: Bar[], i: number, costs: Costs, limits: Limits) {
   const bar = bars[i];
-  if (a.pending) { const o = a.pending; a.pending = null; fill(a, s, bar, i, o, costs, limits); }
+  if (a.pending && !(a.pending.notBefore && bar.date < a.pending.notBefore)) { const o = a.pending; a.pending = null; fill(a, s, bar, i, o, costs, limits); }
 
   // Stop is checked before target: if one day touches both, assume the worse.
   if (a.qty > 0) {
@@ -110,7 +110,8 @@ function advance(a: Account, s: Strategy, bars: Bar[], i: number, costs: Costs, 
     } else if (test(s.exit, s.exitMode)) a.pending = { side: 'sell', reason: 'Exit rule', detail: explain(s.exit, bars, i) };
     else if (s.maxHoldDays && i - a.entryIndex >= s.maxHoldDays) a.pending = { side: 'sell', reason: 'Time exit', detail: `Held for ${s.maxHoldDays} days` };
   } else if (s.kind === 'dca' && s.dca) {
-    if (!a.paused && i % s.dca.everyDays === 0) a.pending = { side: 'buy', amount: s.dca.amount, reason: 'Scheduled buy', detail: `Every ${s.dca.everyDays} days` };
+    // Counted from the account's first day, so it does not depend on where the price history starts.
+    if (!a.paused && (a.equity.length - 1) % s.dca.everyDays === 0) a.pending = { side: 'buy', amount: s.dca.amount, reason: 'Scheduled buy', detail: `Every ${s.dca.everyDays} days` };
   } else if (s.kind === 'grid' && s.grid) {
     const { lower, upper, levels } = s.grid;
     const level = Math.max(0, Math.min(levels, Math.floor((bar.close - lower) / (upper - lower) * levels)));
@@ -134,6 +135,24 @@ export function runTo(a: Account, s: Strategy, bars: Bar[], to: number, costs: C
   return next;
 }
 export const step = runTo;
+
+/** Line an account up with price history whose start has moved, matching by date. */
+export function rebase(a: Account, bars: Bar[]): Account {
+  const last = a.equity.at(-1)?.date;
+  if (!last) return a;
+  let cursor = bars.length - 1;
+  while (cursor >= 0 && bars[cursor].date > last) cursor--;
+  const held = a.equity.filter(e => e.date >= a.entryDate).length;
+  return { ...a, cursor, entryIndex: a.qty ? cursor - held + 1 : a.entryIndex };
+}
+
+/** Fill a manual order immediately at a live price. */
+export function fillNow(a: Account, s: Strategy, order: Order, price: number, date: string, costs: Costs, limits: Limits): Account {
+  const next = clone(a);
+  next.pending = null;
+  fill(next, s, { date, open: price, high: price, low: price, close: price, volume: 0 }, next.cursor + 1, order, costs, limits);
+  return next;
+}
 
 /** Sell everything at the latest close and drop queued orders. */
 export function closeAll(a: Account, s: Strategy, bar: Bar, costs: Costs): Account {

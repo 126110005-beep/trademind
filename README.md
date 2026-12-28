@@ -17,9 +17,15 @@ stop-everything, decision log, screener, price alerts, CSV price import, export,
 
 ## Not included
 
-Real orders, live market data, email or push alerts, payments.
+Real orders, live stock data (see below), email or push alerts, payments.
 The plain-language builder is a pattern reader, not an AI model: it understands the common phrasings only.
 Alerts and strategies run only when the paper market date is advanced in the app.
+
+## Live data
+
+BTCINR and ETHINR come from CoinGecko's free keyless API, fetched by each visitor's browser, with the required credit.
+The free limit is low, and selling the product may need a paid plan: check CoinGecko's API terms.
+NSE stocks are deliberately left out: SEBI's advisory of 4 November 2024 covers paper trading on listed companies' prices.
 
 ## Before selling
 
