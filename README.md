@@ -30,3 +30,11 @@ Alerts and strategies run only when the paper market date is advanced in the app
 - Live trading in India needs SEBI and exchange checks first (see docs/superpowers/specs).
 - Data lives in one browser. Paid users will need accounts and a database.
 - Dependencies (React, Three.js: MIT; fonts: OFL) allow commercial use; ship their licence notices.
+
+## Services
+
+- GitHub: `126110005-beep/trademind` (private)
+- Vercel: project `trademind`. Pushes to `main` publish the live site; other branches make previews.
+- Supabase: project `trademind` (Mumbai). Copy `.env.example` to `.env.local`, or run `vercel env pull`.
+
+The Supabase client is set up in `src/supabase.ts`, but the app does not use it yet. Data is still stored in the browser.
