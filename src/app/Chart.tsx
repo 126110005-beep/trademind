@@ -21,7 +21,7 @@ export function Chart({ dates, lines, marks = [], split }: { dates: string[]; li
         {[0, 0.5, 1].map(t => { const v = min + (max - min) * t; return <g key={t}><line x1={L} x2={W - 8} y1={y(v)} y2={y(v)} className="grid" /><text x={L - 8} y={y(v) + 4} textAnchor="end">{money(v)}</text></g>; })}
         {split != null && <><rect x={x(split)} y={8} width={W - 8 - x(split)} height={H - B - 8} className="holdout" /><text x={x(split) + 6} y={22}>Most recent 30%</text></>}
         <text x={L} y={H - 6}>{dates[0]}</text><text x={W - 8} y={H - 6} textAnchor="end">{dates.at(-1)}</text>
-        {lines.map(l => <polyline key={l.name} fill="none" stroke={l.color} strokeWidth={2} strokeLinejoin="round" points={l.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} />)}
+        {lines.map(l => <polyline key={l.name} pathLength={1} fill="none" stroke={l.color} strokeWidth={2} strokeLinejoin="round" points={l.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} />)}
         {marks.map((m, k) => <path key={k} className={m.kind} d={m.kind === 'buy' ? `M${x(m.i)} ${y(lines[0].values[m.i]) + 6}l5 9h-10z` : `M${x(m.i)} ${y(lines[0].values[m.i]) - 6}l5 -9h-10z`} />)}
         {at != null && <line x1={x(at)} x2={x(at)} y1={8} y2={H - B} className="cross" />}
       </svg>

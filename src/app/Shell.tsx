@@ -35,7 +35,7 @@ export function Shell({ page }: { page: string }) {
           <button className="quiet" onClick={() => setStopping(false)}>Cancel</button>
         </div>
       )}
-      <main>
+      <main key={page}>
         {!s.accepted && page !== 'account' ? (
           <section className="panel narrow">
             <h1>Before you start</h1>
