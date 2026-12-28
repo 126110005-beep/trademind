@@ -18,7 +18,7 @@ export function createScene(canvas: HTMLCanvasElement, still: boolean) {
   sun.position.set(6, 10, 4);
   scene.add(sun);
 
-  const bars = generateBars('NIFTYBEES', N);
+  const bars = generateBars('ORBIX', N);
   const lo = Math.min(...bars.map(b => b.low)), hi = Math.max(...bars.map(b => b.high));
   const h = (p: number) => (p - lo) / (hi - lo) * 10 - 5;
   const at = (i: number, price: number, x = 0) => new THREE.Vector3(x, h(price), -i * STEP);

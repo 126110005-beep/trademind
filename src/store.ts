@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { generateBars, SYMBOLS } from './engine/data';
 import { closeAll, newAccount, runTo } from './engine/engine';
+import { renameOldSymbols } from './engine/rename';
 import { DEFAULT_COSTS, DEFAULT_LIMITS, type Account, type Bar, type Costs, type Limits, type Strategy } from './engine/types';
 
 export interface Deployment { id: string; strategy: Strategy; account: Account }
@@ -15,12 +16,12 @@ const KEY = 'trademind.v1';
 const samples = new Map<string, Bar[]>();
 export const sample = (s: string) => samples.get(s) ?? (samples.set(s, generateBars(s)), samples.get(s)!);
 const fresh = (): State => ({
-  accepted: false, clock: sample('NIFTYBEES')[600].date, cash: 100000, costs: DEFAULT_COSTS, limits: DEFAULT_LIMITS,
+  accepted: false, clock: sample('ORBIX')[600].date, cash: 100000, costs: DEFAULT_COSTS, limits: DEFAULT_LIMITS,
   saved: [], deployments: [], alerts: [], imported: {}, peak: 0, halted: '', tries: {},
 });
 
 function load(): State {
-  try { return { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; }
+  try { return renameOldSymbols({ ...fresh(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }); }
   catch { return fresh(); }
 }
 let state = load();
@@ -106,7 +107,7 @@ export const resetAll = () => set(fresh());
 export function restore(text: string) {
   const data = JSON.parse(text);
   if (!Array.isArray(data?.deployments) || !Array.isArray(data?.saved) || typeof data?.clock !== 'string') throw new Error('This file is not a TradeMind backup.');
-  set({ ...fresh(), ...data });
+  set(renameOldSymbols({ ...fresh(), ...data }));
 }
 
 export function download(name: string, text: string) {

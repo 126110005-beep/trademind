@@ -93,3 +93,11 @@ th { position: sticky; top: 0; background: var(--white); }
 }
 .landing section:not(.wide) { background: linear-gradient(90deg, rgba(16,26,74,.92) 0 30%, rgba(16,26,74,0) 62%); }
 @media (max-width: 800px) { .landing section:not(.wide) { background: linear-gradient(0deg, rgba(16,26,74,.95) 0 40%, rgba(16,26,74,0) 68%); } }
+.legal { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.legal nav { margin-bottom: 1rem; }
+.legal nav a { color: var(--blue); }
+.legal nav a[aria-current] { background: var(--white); }
+.legal section { margin-top: 1.4rem; }
+.legal-links { display: inline-flex; flex-wrap: wrap; gap: 1rem; }
+.app > footer { display: flex; justify-content: center; padding: 0 1rem 2rem; font-size: .9rem; }
+.landing footer a { color: var(--paper); }

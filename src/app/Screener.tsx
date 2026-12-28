@@ -6,7 +6,7 @@ import { pct, rupees } from './ui';
 export function Screener() {
   const s = useStore();
   const [filter, setFilter] = useState('all');
-  const [symbol, setSymbol] = useState('NIFTYBEES');
+  const [symbol, setSymbol] = useState('ORBIX');
   const [op, setOp] = useState<'above' | 'below'>('above');
   const [value, setValue] = useState('');
   const rows = symbols().flatMap(sym => {

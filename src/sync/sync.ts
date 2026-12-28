@@ -108,13 +108,17 @@ export async function signOut(clearDevice: boolean) {
   show({ phase: 'signed-out', email: '', message: '' });
 }
 
-export async function deleteAccountCopy() {
-  const { error } = await supabase!.from('user_state').delete().eq('user_id', userId);
-  if (error) return show({ phase: 'error', message: error.message });
+/** Removes the account and its saved data. Data on this device stays. */
+export async function deleteAccount(): Promise<boolean> {
+  clearTimeout(timer);
+  await running; // Let an upload in progress finish first.
+  const { error } = await supabase!.functions.invoke('delete-account');
+  if (error) { show({ phase: 'error', message: 'The account could not be deleted. Try again, or contact us.' }); return false; }
   await supabase!.auth.signOut({ scope: 'local' });
   userId = '';
   saveMeta({ lastUser: null, lastSynced: null, dirty: true });
   show({ phase: 'signed-out', email: '', message: '' });
+  return true;
 }
 
 export function startSync() {

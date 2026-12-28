@@ -28,8 +28,7 @@ export function parseStrategy(input: string): { strategy: Strategy | null; quest
   if (/which (stock|coin|share)|what should i buy|will .*go (up|down)|recommend|stock tip|multibagger/.test(t))
     return { strategy: null, questions: ["I can't recommend what to buy. Describe a rule you want to test, and name the symbol."] };
 
-  const symbol = Object.keys(SYMBOLS).find(k => new RegExp(`\\b${k.toLowerCase()}\\b`).test(t))
-    ?? (/\bbitcoin\b/.test(t) ? 'BTC' : /\bnifty\b/.test(t) ? 'NIFTYBEES' : '');
+  const symbol = Object.keys(SYMBOLS).find(k => new RegExp(`\\b${k.toLowerCase()}\\b`).test(t)) ?? '';
   const s = blankStrategy(symbol);
   const questions: string[] = [];
   if (!symbol) questions.push(`Which symbol? Choose one of: ${Object.keys(SYMBOLS).join(', ')}.`);

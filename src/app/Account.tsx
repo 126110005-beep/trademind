@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '../supabase';
-import { deleteAccountCopy, resolve, sendLink, signOut, syncNow, useSync } from '../sync/sync';
+import { deleteAccount, resolve, sendLink, signOut, syncNow, useSync } from '../sync/sync';
 
 const LABEL = { 'signed-out': 'Signed out', syncing: 'Saving…', synced: 'Saved to your account', conflict: 'Waiting for your choice', error: 'Could not sync' };
 
@@ -21,7 +21,7 @@ export function Account() {
           <button className="primary" disabled={busy}>Email me a sign-in link</button>
         </form>
         <p role="status">{note}</p>
-        <p className="empty">There is no password. We store your email and the data you create here.</p>
+        <p className="empty">There is no password. We store your email and the data you create here. By signing in you agree to the <a href="#/terms">terms</a> and confirm you have read the <a href="#/privacy">privacy page</a>.</p>
       </section>
     </>
   );
@@ -41,7 +41,11 @@ export function Account() {
         <button onClick={() => syncNow()} disabled={sync.phase === 'syncing'}>Sync now</button>
         <button onClick={() => signOut(false)}>Sign out</button>
         <button onClick={() => signOut(true)}>Sign out and clear this device</button>
-        <button className="quiet" onClick={() => { if (confirm('Delete the copy saved to your account and sign out? Data on this device stays. This cannot be undone.')) void deleteAccountCopy(); }}>Delete account copy</button>
+        </section>
+      <section className="panel narrow">
+        <h2>Delete account</h2>
+        <p>This permanently removes your account, email address and saved data from our database. Data in this browser stays until you clear it.</p>
+        <button className="danger" disabled={sync.phase === 'syncing'} onClick={async () => { if (confirm(`Permanently delete the account ${sync.email} and its saved data? This cannot be undone.`) && await deleteAccount()) setNote('Your account and saved data were deleted.'); }}>Delete my account</button>
       </section>
     </>
   );

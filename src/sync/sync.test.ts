@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
 // A stand-in for the one table and the auth calls, since a real sign-in needs an emailed link.
-const db = vi.hoisted(() => ({ row: null as null | { data: any; updated_at: string }, version: 0, auth: null as any }));
+const db = vi.hoisted(() => ({ row: null as null | { data: any; updated_at: string }, version: 0, auth: null as any, deleteError: null as null | { message: string }, invoked: [] as string[] }));
 vi.mock('../supabase', () => {
   const table = () => {
     let write: any, expected: string | undefined, insert = false;
@@ -19,12 +19,13 @@ vi.mock('../supabase', () => {
     };
     return q;
   };
-  return { supabase: { from: table, auth: { onAuthStateChange: (f: any) => { db.auth = f; }, signOut: async () => ({}) } } };
+  return { supabase: { from: table, functions: { invoke: async (name: string) => { db.invoked.push(name); return { error: db.deleteError }; } }, auth: { onAuthStateChange: (f: any) => { db.auth = f; }, signOut: async () => ({}) } } };
 });
 
 const memory = new Map<string, string>();
 vi.stubGlobal('localStorage', { getItem: (k: string) => memory.get(k) ?? null, setItem: (k: string, v: string) => void memory.set(k, v) });
 vi.stubGlobal('window', globalThis);
+vi.stubGlobal('confirm', () => true);
 vi.stubGlobal('addEventListener', () => {});
 
 let sync: typeof import('./sync'), store: typeof import('../store');
@@ -70,5 +71,24 @@ describe('syncing', () => {
     await sync.resolve('account');
     expect(ids()).toEqual([]);
     expect(db.row!.data.alerts).toEqual([]);
+  });
+});
+
+describe('deleting the account', () => {
+  beforeEach(async () => { await sync.signOut(true); db.row = null; db.invoked = []; db.deleteError = null; });
+
+  test('calls the server, keeps the data on this device and signs out', async () => {
+    store.set({ alerts: [alert('kept')] });
+    await signIn('a');
+    expect(await sync.deleteAccount()).toBe(true);
+    expect(db.invoked).toEqual(['delete-account']);
+    expect(ids()).toEqual(['kept']);
+    expect(JSON.parse(memory.get('trademind.sync')!)).toMatchObject({ lastUser: null, lastSynced: null });
+  });
+  test('stays signed in when the server fails', async () => {
+    await signIn('a');
+    db.deleteError = { message: 'no' };
+    expect(await sync.deleteAccount()).toBe(false);
+    expect(JSON.parse(memory.get('trademind.sync')!).lastUser).toBe('a');
   });
 });

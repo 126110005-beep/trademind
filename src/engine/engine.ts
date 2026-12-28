@@ -1,3 +1,4 @@
+import { SYMBOLS } from './data';
 import { ema, rsi, sma } from './indicators';
 import type { Account, Bar, Condition, Costs, Limits, Operand, Order, Strategy } from './types';
 
@@ -37,7 +38,7 @@ const num = (n: number) => +n.toFixed(2);
 const explain = (cs: Condition[], bars: Bar[], i: number) =>
   cs.filter(c => holds(c, bars, i)).map(c => `${describe(c)} (${num(series(bars, c.left)[i])} vs ${num(series(bars, c.right)[i])})`).join('; ');
 
-export const fractional = (symbol: string) => symbol === 'BTC' || symbol === 'ETH';
+export const fractional = (symbol: string) => !!SYMBOLS[symbol]?.coin;
 
 export function newAccount(cash: number, cursor = -1): Account {
   return { startCash: cash, cash, qty: 0, basis: 0, entryIndex: 0, entryDate: '', cursor, peak: cash, lastEquity: cash, paused: '', pending: null, gridLevel: null, lots: 0, log: [], trades: [], equity: [] };

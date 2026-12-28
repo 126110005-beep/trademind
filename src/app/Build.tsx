@@ -58,7 +58,7 @@ export function openDraft(s: Strategy) { draft = structuredClone(s); }
 
 export function Build() {
   const store = useStore();
-  const [s, setS] = useState<Strategy>(() => draft ?? blankStrategy('NIFTYBEES'));
+  const [s, setS] = useState<Strategy>(() => draft ?? blankStrategy('ORBIX'));
   const [text, setText] = useState('');
   const [questions, setQuestions] = useState<string[]>([]);
   const [message, setMessage] = useState('');
@@ -86,7 +86,7 @@ export function Build() {
       <h1>Build a strategy</h1>
       <section className="panel">
         <label htmlFor="plain">Describe it in your own words</label>
-        <textarea id="plain" rows={3} value={text} onChange={e => setText(e.target.value)} placeholder="Buy NIFTYBEES when the 20-day average crosses above the 50-day, sell on the reverse, put in 20% of capital with a 5% stop loss" />
+        <textarea id="plain" rows={3} value={text} onChange={e => setText(e.target.value)} placeholder="Buy ORBIX when the 20-day average crosses above the 50-day, sell on the reverse, put in 20% of capital with a 5% stop loss" />
         <button className="primary" onClick={read} disabled={!text.trim()}>Turn into rules</button>
         {questions.length > 0 && <ul className="notice" role="status">{questions.map(q => <li key={q}>{q}</li>)}</ul>}
       </section>

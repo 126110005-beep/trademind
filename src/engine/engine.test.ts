@@ -60,7 +60,7 @@ describe('engine', () => {
     expect(r.account.log.map(e => e.kind).filter(k => k !== 'pause')).toEqual(['buy', 'sell']);
   });
   test('running day by day gives the same result as a backtest', () => {
-    const b = generateBars('NIFTYBEES', 300);
+    const b = generateBars('ORBIX', 300);
     const s = rules({ entry: [{ left: { type: 'sma', period: 10 }, op: 'crossesAbove', right: { type: 'sma', period: 30 } }], exit: [{ left: { type: 'sma', period: 10 }, op: 'crossesBelow', right: { type: 'sma', period: 30 } }] });
     const whole = backtest(s, b, NO_COSTS, open, 100000).account;
     const a = runTo(runTo(newAccount(100000), s, b, 150, NO_COSTS, open), s, b, 299, NO_COSTS, open);
@@ -82,14 +82,14 @@ describe('metrics', () => {
 
 describe('plain-language builder', () => {
   test('understands moving average crossover with size and stop', () => {
-    const { strategy, questions } = parseStrategy('Buy NIFTYBEES when the 20-day average crosses above the 50-day, sell on the reverse, put in 20% of capital with a 5% stop loss');
+    const { strategy, questions } = parseStrategy('Buy ORBIX when the 20-day average crosses above the 50-day, sell on the reverse, put in 20% of capital with a 5% stop loss');
     expect(questions).toEqual([]);
-    expect(strategy).toMatchObject({ symbol: 'NIFTYBEES', sizePct: 20, stopPct: 5 });
+    expect(strategy).toMatchObject({ symbol: 'ORBIX', sizePct: 20, stopPct: 5 });
     expect(strategy!.entry[0]).toEqual({ left: { type: 'sma', period: 20 }, op: 'crossesAbove', right: { type: 'sma', period: 50 } });
     expect(strategy!.exit[0].op).toBe('crossesBelow');
   });
   test('understands rsi thresholds', () => {
-    const { strategy } = parseStrategy('buy BTC when RSI is below 30, sell when RSI is above 70, use 10% of capital');
+    const { strategy } = parseStrategy('buy BYTRA when RSI is below 30, sell when RSI is above 70, use 10% of capital');
     expect(strategy!.entry[0]).toEqual({ left: { type: 'rsi', period: 14 }, op: 'below', right: { type: 'value', value: 30 } });
     expect(strategy!.exit[0].right).toEqual({ type: 'value', value: 70 });
   });
@@ -106,8 +106,8 @@ describe('plain-language builder', () => {
 
 describe('data', () => {
   test('sample data is repeatable and well formed', () => {
-    const a = generateBars('BTC', 100);
-    expect(a).toEqual(generateBars('BTC', 100));
+    const a = generateBars('BYTRA', 100);
+    expect(a).toEqual(generateBars('BYTRA', 100));
     expect(a.every(b => b.low <= Math.min(b.open, b.close) && b.high >= Math.max(b.open, b.close))).toBe(true);
   });
   test('reads a csv and rejects a bad row', () => {

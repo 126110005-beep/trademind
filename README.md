@@ -17,18 +17,18 @@ stop-everything, decision log, screener, price alerts, CSV price import, export,
 
 ## Not included
 
-Real orders, live market data, email or push alerts, payments, self-service account deletion.
+Real orders, live market data, email or push alerts, payments.
 The plain-language builder is a pattern reader, not an AI model: it understands the common phrasings only.
 Alerts and strategies run only when the paper market date is advanced in the app.
 
 ## Before selling
 
 - Built-in prices are generated. Real data needs a licence that allows showing it to your users.
-- Symbol names are real companies and indices; get legal advice on using them beside sample prices, or rename them.
+- Sample symbol names are invented but have not been checked against exchange listings or trademarks.
 - Check the name "TradeMind" for trademarks.
-- Add terms of use, a privacy policy and a reviewed risk disclaimer.
+- Fill in the name, contact and city in `src/Legal.tsx`, and have a lawyer review the draft privacy, terms and risk pages.
 - Live trading in India needs SEBI and exchange checks first (see docs/superpowers/specs).
-- Set up email sending (see Services) and add a way to delete accounts.
+- Set up email sending (see Services).
 - Dependencies (React, Three.js: MIT; fonts: OFL) allow commercial use; ship their licence notices.
 
 ## Services
@@ -38,6 +38,8 @@ Alerts and strategies run only when the paper market date is advanced in the app
 - Supabase: project `trademind` (Mumbai). Copy `.env.example` to `.env.local`, or run `vercel env pull`.
 
 Sign-in is by emailed link. Signed-in users' data is saved to the `user_state` table (schema in `supabase/migrations`), and each user can only reach their own row.
+
+Account deletion runs in the `delete-account` Edge Function (`supabase/functions`).
 
 Set up in the Supabase dashboard:
 

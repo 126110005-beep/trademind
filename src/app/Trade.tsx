@@ -8,7 +8,7 @@ import { Figure, LogTable, pct, rupees, RuleSummary } from './ui';
 export function Trade() {
   const s = useStore();
   const [open, setOpen] = useState('');
-  const [symbol, setSymbol] = useState('NIFTYBEES');
+  const [symbol, setSymbol] = useState('ORBIX');
   const [qty, setQty] = useState(10);
   const d = s.deployments.find(x => x.id === open) ?? s.deployments.at(-1);
   const bars = d ? barsFor(d.strategy.symbol) : [];

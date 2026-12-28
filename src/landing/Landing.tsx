@@ -52,11 +52,11 @@ export default function Landing() {
         </section>
         <section>
           <h2>What it will not do</h2>
-          <p>It does not place real orders, pick stocks for you or promise returns. Built-in prices are generated samples, not market quotes.</p>
+          <p>It does not place real orders, pick stocks for you or promise returns. Built-in companies and prices are invented.</p>
           <a className="button primary" href="#/app/home">Open the practice desk</a>
         </section>
       </main>
-      <footer>TradeMind is a practice tool and does not give investment advice.</footer>
+      <footer>TradeMind is a practice tool and does not give investment advice. <span className="legal-links"><a href="#/privacy">Privacy</a> <a href="#/terms">Terms</a> <a href="#/risk">Risk notice</a></span></footer>
     </div>
   );
 }

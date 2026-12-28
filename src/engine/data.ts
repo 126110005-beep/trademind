@@ -1,13 +1,14 @@
 import type { Bar } from './types';
 
-export const SYMBOLS: Record<string, { name: string; start: number; vol: number }> = {
-  NIFTYBEES: { name: 'Nifty index fund', start: 220, vol: 0.009 },
-  RELIANCE: { name: 'Reliance Industries', start: 1300, vol: 0.015 },
-  TCS: { name: 'Tata Consultancy Services', start: 3400, vol: 0.014 },
-  INFY: { name: 'Infosys', start: 1500, vol: 0.016 },
-  HDFCBANK: { name: 'HDFC Bank', start: 820, vol: 0.013 },
-  BTC: { name: 'Bitcoin', start: 4200000, vol: 0.032 },
-  ETH: { name: 'Ether', start: 210000, vol: 0.04 },
+// Invented names for generated prices. `seed` fixes each price series, so renaming never changes saved results.
+export const SYMBOLS: Record<string, { name: string; start: number; vol: number; seed: string; coin?: boolean }> = {
+  ORBIX: { name: 'Orbix index fund (invented)', start: 220, vol: 0.009, seed: 'NIFTYBEES' },
+  VELTARA: { name: 'Veltara Energy (invented)', start: 1300, vol: 0.015, seed: 'RELIANCE' },
+  KOVIQ: { name: 'Koviq Systems (invented)', start: 3400, vol: 0.014, seed: 'TCS' },
+  ZUNARA: { name: 'Zunara Software (invented)', start: 1500, vol: 0.016, seed: 'INFY' },
+  PLIVEX: { name: 'Plivex Bank (invented)', start: 820, vol: 0.013, seed: 'HDFCBANK' },
+  BYTRA: { name: 'Bytra coin (invented)', start: 4200000, vol: 0.032, seed: 'BTC', coin: true },
+  ZEPHI: { name: 'Zephi coin (invented)', start: 210000, vol: 0.04, seed: 'ETH', coin: true },
 };
 
 function random(seed: string) {
@@ -23,8 +24,8 @@ function random(seed: string) {
 
 /** Synthetic weekday bars. Repeatable per symbol, and not real market prices. */
 export function generateBars(symbol: string, count = 750): Bar[] {
-  const { start, vol } = SYMBOLS[symbol] ?? { start: 100, vol: 0.015 };
-  const r = random(symbol);
+  const { start, vol, seed } = SYMBOLS[symbol] ?? { start: 100, vol: 0.015, seed: symbol };
+  const r = random(seed);
   const dates: string[] = [];
   for (let d = new Date('2026-12-24T00:00:00Z'); dates.length < count; d.setUTCDate(d.getUTCDate() - 1))
     if (d.getUTCDay() % 6 !== 0) dates.unshift(d.toISOString().slice(0, 10));

@@ -44,6 +44,7 @@ export function Shell({ page }: { page: string }) {
           </section>
         ) : <Page />}
       </main>
+      <footer className="legal-links"><a href="#/privacy">Privacy</a> <a href="#/terms">Terms</a> <a href="#/risk">Risk notice</a></footer>
     </div>
   );
 }
