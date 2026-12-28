@@ -12,7 +12,7 @@ A paper-trading practice desk with a 3D scroll landing page. Runs entirely in th
 ## What works
 
 Plain-language and visual strategy builder, templates, backtesting with costs and buy-and-hold,
-stop-loss comparison, paper trading (rules, scheduled buys, price grid, manual orders), risk limits,
+stop-loss comparison, cost and settings stress test, look-ahead check, paper trading (rules, scheduled buys, price grid, manual orders), risk limits,
 stop-everything, decision log, screener, price alerts, CSV price import, export, backup and restore.
 
 ## Not included

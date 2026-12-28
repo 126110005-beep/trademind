@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { backtest } from '../engine/backtest';
+import { lookaheadCheck, stressTest } from '../engine/checks';
 import { barsFor, deploy, getState, isLive, set, useStore } from '../store';
 import { useFeed } from '../live/feed';
 import { getDraft, problems } from './Build';
@@ -24,6 +25,8 @@ export function Backtest() {
   }, [key]);
   const tried = ready ? Object.keys(store.tries).filter(k => k.startsWith(s.symbol + '|')).length : 0;
   const sweep = useMemo(() => ready && s.kind === 'rules' ? [3, 5, 8, 12].map(stopPct => ({ stopPct, ...backtest({ ...s, stopPct }, bars, store.costs, store.limits, store.cash).metrics })) : [], [key, store.costs, store.limits, store.cash, bars]);
+
+  const checks = useMemo(() => ready ? { stress: stressTest(s, bars, store.costs, store.limits, store.cash), ahead: lookaheadCheck(s, bars, store.costs, store.limits, store.cash) } : null, [key, store.costs, store.limits, store.cash, bars]);
 
   const picker = store.saved.length > 0 && <label>Strategy<select value={s?.id ?? ''} onChange={e => setId(e.target.value)}>{getDraft() && !store.saved.some(x => x.id === getDraft()!.id) && <option value={getDraft()!.id}>Unsaved draft</option>}{store.saved.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>;
   if (complete && !ready) return <><h1>Backtest</h1>{picker}<section className="panel"><p>Loading real prices for {s.symbol}. If this does not finish, check the message at the bottom of the page.</p></section></>;
@@ -56,6 +59,17 @@ export function Backtest() {
         <section className="panel"><h2>Rules tested</h2><RuleSummary s={s} /></section>
         {sweep.length > 0 && <section className="panel"><h2>Compare stop losses</h2><div className="scroll"><table><thead><tr><th>Stop</th><th>Whole period</th><th>Recent 30%</th><th>Worst fall</th></tr></thead><tbody>{sweep.map(r => <tr key={r.stopPct}><td>{r.stopPct}%</td><td>{pct(r.returnPct)}</td><td>{pct(r.holdoutPct)}</td><td>{r.maxDrawdownPct.toFixed(1)}%</td></tr>)}</tbody></table></div></section>}
       </div>
+      {checks && <section className="panel">
+        <h2>Stress test</h2>
+        <p>{checks.stress.verdict}</p>
+        <div className="scroll"><table><thead><tr><th>Version</th><th>Return</th><th>Worst fall</th><th>Closed trades</th></tr></thead>
+          <tbody>{checks.stress.rows.map(r => <tr key={r.label}><td>{r.label}</td><td className={r.returnPct >= 0 ? 'gain' : 'loss'}>{pct(r.returnPct)}</td><td>{r.maxDrawdownPct.toFixed(1)}%</td><td>{r.trades}</td></tr>)}</tbody></table></div>
+        <h2>Look-ahead check</h2>
+        <p className={checks.ahead.passed ? '' : 'notice'} role={checks.ahead.passed ? undefined : 'alert'}>
+          {checks.ahead.passed ? `Passed: hiding or changing later prices left earlier orders and values the same, at ${checks.ahead.points} dates.` : `Failed: results before ${checks.ahead.firstDifference} changed when later prices changed. Do not trust this backtest.`}
+        </p>
+        <p className="empty">This checks how rules are run. It cannot tell whether the price history itself is accurate.</p>
+      </section>}
       <section className="panel">
         <h2>Trades</h2>
         {!result.account.trades.length ? <p className="empty">No position was closed in this period.</p> :

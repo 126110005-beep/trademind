@@ -1,4 +1,5 @@
 import { newAccount, runTo } from './engine';
+import { historyWarning } from './history';
 import type { Account, Bar, Costs, Limits, Strategy } from './types';
 
 export interface Metrics { returnPct: number; buyHoldPct: number; maxDrawdownPct: number; trades: number; winRatePct: number; losingStreak: number; holdoutPct: number; holdoutBuyHoldPct: number }
@@ -33,5 +34,7 @@ export function backtest(s: Strategy, bars: Bar[], costs: Costs, limits: Limits,
   if (metrics.returnPct < metrics.buyHoldPct) warnings.push('Buying and holding did better over this period.');
   if (metrics.returnPct > 0 && metrics.holdoutPct < 0) warnings.push('It lost money in the most recent 30% of the period.');
   if (account.paused) warnings.push(`A risk limit paused new entries: ${account.paused}.`);
+  const short = historyWarning(bars);
+  if (short) warnings.push(short);
   return { account, metrics, warnings, finalEquity: last };
 }
