@@ -26,7 +26,7 @@ Alerts and strategies run only when the paper market date is advanced in the app
 - Built-in prices are generated. Real data needs a licence that allows showing it to your users.
 - Sample symbol names are invented but have not been checked against exchange listings or trademarks.
 - Check the name "TradeMind" for trademarks.
-- Fill in the name, contact and city in `src/Legal.tsx`, and have a lawyer review the draft privacy, terms and risk pages.
+- Have a lawyer review the draft privacy, terms and risk pages in `src/Legal.tsx`.
 - Live trading in India needs SEBI and exchange checks first (see docs/superpowers/specs).
 - Set up email sending (see Services).
 - Dependencies (React, Three.js: MIT; fonts: OFL) allow commercial use; ship their licence notices.

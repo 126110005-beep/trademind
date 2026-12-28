@@ -1,7 +1,7 @@
-/** Fill these in, and have a lawyer review the pages, before relying on them. */
-const OPERATOR = '[operator name]';
-const CONTACT = '[contact email]';
-const CITY = '[city]';
+/** Have a lawyer review the pages before relying on them. */
+const OPERATOR = 'Lakshya Gupta';
+const CONTACT = '126110005@nitkkr.ac.in';
+const CITY = 'Thanesar';
 const UPDATED = '28 December 2026';
 
 type Section = [string, string[]];
