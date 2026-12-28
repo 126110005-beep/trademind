@@ -1,0 +1,45 @@
+import { useState } from 'react';
+import { set, storageError, stopEverything, useStore } from '../store';
+import { Home } from './Home';
+import { Build } from './Build';
+import { Backtest } from './Backtest';
+import { Screener } from './Screener';
+import { Trade } from './Trade';
+import { Settings } from './Settings';
+
+const PAGES = [['home', 'Overview'], ['build', 'Build'], ['backtest', 'Backtest'], ['trade', 'Paper trading'], ['screener', 'Screener and alerts'], ['settings', 'Settings']] as const;
+
+export function Shell({ page }: { page: string }) {
+  const s = useStore();
+  const [stopping, setStopping] = useState(false);
+  const Page = { home: Home, build: Build, backtest: Backtest, trade: Trade, screener: Screener, settings: Settings }[page] ?? Home;
+  return (
+    <div className="app">
+      <header>
+        <a className="brand" href="#/">TradeMind</a>
+        <nav aria-label="Main">{PAGES.map(([id, label]) => <a key={id} href={`#/app/${id}`} aria-current={page === id ? 'page' : undefined}>{label}</a>)}</nav>
+        <button className="danger" onClick={() => setStopping(true)}>Stop everything</button>
+      </header>
+      <p className="banner">Paper trading only: no real money. Prices are generated samples unless you import your own.</p>
+      {storageError && <p className="notice" role="alert">Your browser would not save the last change. Free some storage or download a backup in Settings.</p>}
+      {s.halted && <p className="notice" role="alert">{s.halted} <button onClick={() => set({ halted: '' })}>Dismiss</button></p>}
+      {stopping && (
+        <div className="notice" role="alertdialog" aria-label="Stop everything">
+          <p>This pauses every strategy and cancels waiting orders. Do you also want to sell all open paper positions?</p>
+          <button className="danger" autoFocus onClick={() => { stopEverything(true); setStopping(false); }}>Stop and sell all</button>
+          <button onClick={() => { stopEverything(false); setStopping(false); }}>Stop, keep positions</button>
+          <button className="quiet" onClick={() => setStopping(false)}>Cancel</button>
+        </div>
+      )}
+      <main>
+        {!s.accepted ? (
+          <section className="panel narrow">
+            <h1>Before you start</h1>
+            <p>TradeMind is a practice tool. It does not give investment advice or recommend anything to buy. A strategy that did well on past or sample prices can lose money in a real market.</p>
+            <button className="primary" onClick={() => set({ accepted: true })}>I understand</button>
+          </section>
+        ) : <Page />}
+      </main>
+    </div>
+  );
+}

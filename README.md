@@ -1,0 +1,32 @@
+# TradeMind
+
+A paper-trading practice desk with a 3D scroll landing page. Runs entirely in the browser.
+
+## Run
+
+    npm install
+    npm run dev      # http://localhost:5173
+    npm test
+    npm run build    # static site in dist/
+
+## What works
+
+Plain-language and visual strategy builder, templates, backtesting with costs and buy-and-hold,
+stop-loss comparison, paper trading (rules, scheduled buys, price grid, manual orders), risk limits,
+stop-everything, decision log, screener, price alerts, CSV price import, export, backup and restore.
+
+## Not included
+
+Real orders, live market data, user accounts, cloud sync, email or push alerts, payments.
+The plain-language builder is a pattern reader, not an AI model: it understands the common phrasings only.
+Alerts and strategies run only when the paper market date is advanced in the app.
+
+## Before selling
+
+- Built-in prices are generated. Real data needs a licence that allows showing it to your users.
+- Symbol names are real companies and indices; get legal advice on using them beside sample prices, or rename them.
+- Check the name "TradeMind" for trademarks.
+- Add terms of use, a privacy policy and a reviewed risk disclaimer.
+- Live trading in India needs SEBI and exchange checks first (see docs/superpowers/specs).
+- Data lives in one browser. Paid users will need accounts and a database.
+- Dependencies (React, Three.js: MIT; fonts: OFL) allow commercial use; ship their licence notices.
