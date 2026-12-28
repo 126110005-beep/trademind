@@ -26,7 +26,7 @@ label input, label select { font-weight: 400; }
 
 .app > header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--ink); color: var(--paper); padding: .7rem clamp(1rem, 4vw, 2.5rem); position: sticky; top: 0; z-index: 2; }
 .brand { font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: inherit; text-decoration: none; }
-nav { display: flex; gap: .2rem; flex: 1; overflow-x: auto; scrollbar-width: none; }
+nav { display: flex; flex-wrap: wrap; gap: .2rem; flex: 1; }
 nav a { color: var(--paper); text-decoration: none; padding: .35rem .8rem; border-radius: 999px; white-space: nowrap; }
 nav a[aria-current] { background: var(--paper); color: var(--ink); font-weight: 600; }
 .app > header button { margin: 0; }

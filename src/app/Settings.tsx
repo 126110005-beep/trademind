@@ -34,10 +34,10 @@ export function Settings() {
           <label className="file">Price file<input type="file" accept=".csv" disabled={!name.trim()} onChange={e => e.target.files?.[0] && prices(e.target.files[0])} /></label></div>
       </section>
       <section className="panel"><h2>Your data</h2>
-        <p>Everything is stored in this browser only.</p>
+        <p>Data is stored in this browser. If you <a href="#/app/account">sign in</a>, it is also saved to your account.</p>
         <button onClick={() => download('trademind-backup.json', JSON.stringify(getState()))}>Download backup</button>
         <label className="file">Restore a backup<input type="file" accept=".json" onChange={async e => { try { restore(await e.target.files![0].text()); setMessage('Backup restored.'); } catch (x) { setMessage((x as Error).message); } }} /></label>
-        <button className="danger" onClick={() => { if (confirm('Delete every strategy, paper account and setting in this browser? This cannot be undone.')) { resetAll(); setMessage('All data deleted.'); } }}>Delete all data</button>
+        <button className="danger" onClick={() => { if (confirm('Delete every strategy, paper account and setting? If you are signed in, your account copy is cleared too. This cannot be undone.')) { resetAll(); setMessage('All data deleted.'); } }}>Delete all data</button>
       </section>
     </>
   );

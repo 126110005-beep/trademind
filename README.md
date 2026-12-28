@@ -17,7 +17,7 @@ stop-everything, decision log, screener, price alerts, CSV price import, export,
 
 ## Not included
 
-Real orders, live market data, user accounts, cloud sync, email or push alerts, payments.
+Real orders, live market data, email or push alerts, payments, self-service account deletion.
 The plain-language builder is a pattern reader, not an AI model: it understands the common phrasings only.
 Alerts and strategies run only when the paper market date is advanced in the app.
 
@@ -28,7 +28,7 @@ Alerts and strategies run only when the paper market date is advanced in the app
 - Check the name "TradeMind" for trademarks.
 - Add terms of use, a privacy policy and a reviewed risk disclaimer.
 - Live trading in India needs SEBI and exchange checks first (see docs/superpowers/specs).
-- Data lives in one browser. Paid users will need accounts and a database.
+- Set up email sending (see Services) and add a way to delete accounts.
 - Dependencies (React, Three.js: MIT; fonts: OFL) allow commercial use; ship their licence notices.
 
 ## Services
@@ -37,4 +37,9 @@ Alerts and strategies run only when the paper market date is advanced in the app
 - Vercel: project `trademind`. Pushes to `main` publish the live site; other branches make previews.
 - Supabase: project `trademind` (Mumbai). Copy `.env.example` to `.env.local`, or run `vercel env pull`.
 
-The Supabase client is set up in `src/supabase.ts`, but the app does not use it yet. Data is still stored in the browser.
+Sign-in is by emailed link. Signed-in users' data is saved to the `user_state` table (schema in `supabase/migrations`), and each user can only reach their own row.
+
+Set up in the Supabase dashboard:
+
+1. Authentication > URL Configuration: set Site URL to the live address, and add the live address and `http://localhost:5173/**` as redirect URLs.
+2. Authentication > SMTP: add your own email sender. Without it, sign-in emails only reach members of your Supabase organisation, a few per hour.

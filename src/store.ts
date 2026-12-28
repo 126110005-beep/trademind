@@ -33,7 +33,8 @@ export function set(patch: Partial<State>) {
   catch { storageError = true; }
   listeners.forEach(f => f());
 }
-export const useStore = () => useSyncExternalStore(f => (listeners.add(f), () => void listeners.delete(f)), getState);
+export const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
+export const useStore = () => useSyncExternalStore(subscribe, getState);
 
 export const barsFor = (symbol: string): Bar[] => state.imported[symbol] ?? sample(symbol);
 export const symbols = () => [...new Set([...Object.keys(SYMBOLS), ...Object.keys(state.imported)])];

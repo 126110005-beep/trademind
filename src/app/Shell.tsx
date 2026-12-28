@@ -6,13 +6,16 @@ import { Backtest } from './Backtest';
 import { Screener } from './Screener';
 import { Trade } from './Trade';
 import { Settings } from './Settings';
+import { Account } from './Account';
+import { useSync } from '../sync/sync';
 
-const PAGES = [['home', 'Overview'], ['build', 'Build'], ['backtest', 'Backtest'], ['trade', 'Paper trading'], ['screener', 'Screener and alerts'], ['settings', 'Settings']] as const;
+const PAGES = [['home', 'Overview'], ['build', 'Build'], ['backtest', 'Backtest'], ['trade', 'Paper trading'], ['screener', 'Screener and alerts'], ['settings', 'Settings'], ['account', 'Account']] as const;
 
 export function Shell({ page }: { page: string }) {
   const s = useStore();
+  const sync = useSync();
   const [stopping, setStopping] = useState(false);
-  const Page = { home: Home, build: Build, backtest: Backtest, trade: Trade, screener: Screener, settings: Settings }[page] ?? Home;
+  const Page = { home: Home, build: Build, backtest: Backtest, trade: Trade, screener: Screener, settings: Settings, account: Account }[page] ?? Home;
   return (
     <div className="app">
       <header>
@@ -22,6 +25,7 @@ export function Shell({ page }: { page: string }) {
       </header>
       <p className="banner">Paper trading only: no real money. Prices are generated samples unless you import your own.</p>
       {storageError && <p className="notice" role="alert">Your browser would not save the last change. Free some storage or download a backup in Settings.</p>}
+      {sync.phase === 'conflict' && page !== 'account' && <p className="notice" role="alert">Syncing is paused until you choose which data to keep. <a href="#/app/account">Choose now</a></p>}
       {s.halted && <p className="notice" role="alert">{s.halted} <button onClick={() => set({ halted: '' })}>Dismiss</button></p>}
       {stopping && (
         <div className="notice" role="alertdialog" aria-label="Stop everything">
@@ -32,7 +36,7 @@ export function Shell({ page }: { page: string }) {
         </div>
       )}
       <main>
-        {!s.accepted ? (
+        {!s.accepted && page !== 'account' ? (
           <section className="panel narrow">
             <h1>Before you start</h1>
             <p>TradeMind is a practice tool. It does not give investment advice or recommend anything to buy. A strategy that did well on past or sample prices can lose money in a real market.</p>

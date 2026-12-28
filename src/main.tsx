@@ -4,6 +4,11 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import './styles.css';
 import { Shell } from './app/Shell';
+import { startSync } from './sync/sync';
+
+// A sign-in link lands on the site with a code in the address; show the account page for it.
+if (/[?&](code|error_description)=/.test(location.search)) location.hash = '#/app/account';
+startSync();
 
 const Landing = lazy(() => import('./landing/Landing'));
 
