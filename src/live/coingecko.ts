@@ -31,7 +31,7 @@ export function toDailyBars(daily: Chart, hourly?: Pick<Chart, 'prices'>): Bar[]
 
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(BASE + path);
-  if (!res.ok) throw new Error(res.status === 429 ? 'CoinGecko’s free limit was reached. Trying again shortly.' : `CoinGecko replied with error ${res.status}.`);
+  if (!res.ok) throw new Error(res.status === 429 ? 'CoinGecko’s free limit was reached. Trying again in a few minutes.' : `CoinGecko replied with error ${res.status}.`);
   return res.json();
 }
 
