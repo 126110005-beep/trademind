@@ -43,19 +43,10 @@ BTCINR and ETHINR come from CoinGecko's free keyless API, fetched by each visito
 The free limit is low, and selling the product may need a paid plan: check CoinGecko's API terms.
 NSE stocks are deliberately left out: SEBI's advisory of 4 November 2024 covers paper trading on listed companies' prices.
 
-## Before selling
-
-- Built-in prices are generated. Real data needs a licence that allows showing it to your users.
-- Sample symbol names are invented but have not been checked against exchange listings or trademarks.
-- Check the name "TradeMind" for trademarks.
-- Have a lawyer review the draft privacy, terms and risk pages in `src/Legal.tsx`.
-- Live trading in India needs SEBI and exchange checks first (see docs/superpowers/specs).
-- Set up email sending (see Services).
-- Dependencies (React, Three.js: MIT; fonts: OFL) allow commercial use; ship their licence notices.
+Open points before any commercial use are in [docs/before-launch.md](docs/before-launch.md).
 
 ## Services
 
-- GitHub: `126110005-beep/trademind` (private)
 - Vercel: project `trademind`. Pushes to `main` publish the live site; other branches make previews.
 - Supabase: project `trademind` (Mumbai). Copy `.env.example` to `.env.local`, or run `vercel env pull`.
 
