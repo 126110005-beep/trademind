@@ -1,6 +1,22 @@
 # TradeMind
 
-A paper-trading practice desk with a 3D scroll landing page. Runs entirely in the browser.
+**Describe a trading strategy in plain words, test it on past prices, then practise it with virtual money.**
+
+[Open the live site](https://trademind-puce.vercel.app)
+
+![Landing page with 3D candlesticks](docs/images/home.png)
+
+TradeMind is a practice desk, not a broker: no real orders and no investment advice. It runs in the browser
+and is built to be honest about results. Every backtest includes costs, sits beside simply buying and holding,
+and says so when there are too few trades to trust.
+
+| Build a strategy | Test it |
+|---|---|
+| ![A sentence turned into exact rules](docs/images/build.png) | ![A backtest with its warnings](docs/images/backtest.png) |
+
+*The pictures use invented sample prices.*
+
+**Built with** React 19, TypeScript, Vite, Three.js, Supabase and Vitest (76 tests).
 
 ## Run
 
